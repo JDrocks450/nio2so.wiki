@@ -11,6 +11,10 @@ This view will visually show you what the UI Object could look like. It will req
 
 You can click on any control to bring up a context menu. From there, you can hide a component if it's in your way. (Buttons can be Enabled/Disabled)
 
+Additionally, you can also select from the listing on the right to make controls Visible/Invisible.
+
+(UI States is a planned feature)
+
 ### Document Object Model Viewer
 ![image](https://github.com/JDrocks450/nio2so/assets/16988651/fa38e7e6-de81-41f3-ba36-e07673f86437)
 
