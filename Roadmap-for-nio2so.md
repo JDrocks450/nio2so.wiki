@@ -3,6 +3,34 @@ _Last modified 07/11/2025_
 # Introduction
 What started off as a simple program to read *.uis files (UIScripts) in The Sims Online: Pre-Alpha to see what the game might've looked like during development, quickly unfolded into what it is today as I am writing this. Below you will find a roadmap of what is currently completed, and I still have planned for the future as I continue to resurrect The Sims Online: Pre-Alpha through the project: nio2so
 
+# Roadmap for nio2so.Online - Voltron’s
+## TSOHTTP & TSOHTTPS
+### AuthLogin.jsp
+* ✅ Authorized Result
+* ✅ Username / Password verification
+* ✅ Errors - Play Rights Expired | Blank Password/Username | Invalid Username
+* ☐ User Database with accounts storing progress - **In Development**
+
+### AvatarDataServlet.jsp
+* ✅ Serve data for a list of up to three (3) avatars (not based on user).
+* ✅ Documented aspects of the structure of the response schema of this controller.
+* Serve list of avatars based on user account - **Planned**
+* Serve data about each avatar based on a database attached to the user account - **Planned**
+
+### ✅ InitialConnect.jsp - Complete
+* ✅ Patch Available! - Direct Client to invoke Buddy.exe to patch the game.
+* ✅ Error Result - Custom error messages supported. 
+* ✅ User Authorized - Proceed to next controller.
+
+### ShardStatus.jsp
+* ✅ Serves list of shards programmatically
+* ✅ Shard Name, Privacy, Status, and Population Online populated
+* _Create multiple instances of the TSOCityServer added to the shard network - Possible/Not In Development_
+
+### ShardSelectorServlet.jsp
+* ✅ Serve a shard based on what the user selects
+* ✅ Custom IP addresses with port
+
 # History of nio2so.Online - Reverse Engineering Voltron
 ## Milestone 0 - Project Inception
 ### Jan 18, 2024
