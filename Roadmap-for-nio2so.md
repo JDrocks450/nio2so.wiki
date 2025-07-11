@@ -1,0 +1,32 @@
+_Last modified 07/11/2025_
+
+# Introduction
+What started off as a simple program to read *.uis files (UIScripts) in The Sims Online: Pre-Alpha to see what the game might've looked like during development, quickly unfolded into what it is today as I am writing this. Below you will find a roadmap of what is currently completed, and I still have planned for the future as I continue to resurrect The Sims Online: Pre-Alpha through the project: nio2so
+
+# nio2so.Online Roadmap - Reverse Engineering Voltron
+## Milestone 0 - Project Inception
+### Jan 18, 2024
+* Added TSOCityServer.cs with the HostOnlinePDU and ClientOnlinePDUs to make first contact with Voltron
+* Added TSOHTTP & TSOHTTPS to handle initial server login
+* TSOView2 was created for viewing (*.uis) and The Sims Online: Pre-Alpha city maps.
+
+## Milestone 1 - Arriving to the MapView for the first time
+### May 30, 2024 - Laying the foundation
+* Added TSOVoltronPacket serialization technique for serialization of basic data types into the structure of a PDU.
+* Added an early test structure for the TSODBRequestWrapper PDU
+### November 13th, 2024 - Trying to make it to MapView for the first time
+* Added the first four DBWrapper PDU structures : TSOGetBookmarksResponse, TSOGetCharBlobByIDResponse, TSOGetHouseBlobByIDResponse, TSOGetRoommateInfoByIDResponse (Structure was not functional)
+* Expanded the TSOVoltronPacket serializer to TSODBWrapperPDU
+* Up to 14 total PDU structures added to nio2so for testing
+* Added nio2so protocol regulator system to handle incoming/outgoing traffic: Avatar, Lot
+* Added the TSOPDUFactory for creating, dumping, deserializing, serializing packets to/from file.
+### November 16th, 2024 - Investing in Infrastructure
+* Added early databases for Avatars and Houses in preparation for MapView
+* Added GetHouseLeader, FindPlayer, FindPlayerResponse, and LoadHouse PDUs
+* Added the cTSOVoltronDMSProtocol and SplitBufferProtocol regulators to nio2so
+### November 17th, 2024 - Made it to MapView for the first time -- with my Avatar loaded!
+* Added Documentation for MapView early tests
+* Published the TSOGetCharBlobByIDResponse working PDU w/ Documentation
+* Added the SetCharBlob and InsertCharBlob PDUs
+* Fixed the GetCharByID_Query PDU
+* TSODBWrapperPDU structure is still very early on -- serialization in early stages using TSOVoltronPacket serialization.
