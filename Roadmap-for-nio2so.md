@@ -8,6 +8,7 @@ What started off as a simple program to read *.uis files (UIScripts) in The Sims
 ### Jan 18, 2024
 * Added TSOCityServer.cs with the HostOnlinePDU and ClientOnlinePDUs to make first contact with Voltron
 * Added TSOHTTP & TSOHTTPS to handle initial server login
+* Added TSOVoltronPacket built on top of TCPQuaZar’s ExtendedBufferOperations class for manipulating incoming binary data.
 * TSOView2 was created for viewing (*.uis) and The Sims Online: Pre-Alpha city maps.
 
 ## Milestone 1 - Arriving to the MapView for the first time
@@ -24,9 +25,10 @@ What started off as a simple program to read *.uis files (UIScripts) in The Sims
 * Added early databases for Avatars and Houses in preparation for MapView
 * Added GetHouseLeader, FindPlayer, FindPlayerResponse, and LoadHouse PDUs
 * Added the cTSOVoltronDMSProtocol and SplitBufferProtocol regulators to nio2so
-### November 17th, 2024 - Made it to MapView for the first time -- with my Avatar loaded!
-* Added Documentation for MapView early tests
+### November 17th, 2024 - Made it to MapView for the first time with an Avatar loaded
+* Added Images for MapView early tests
 * Published the TSOGetCharBlobByIDResponse working PDU w/ Documentation
 * Added the SetCharBlob and InsertCharBlob PDUs
 * Fixed the GetCharByID_Query PDU
 * TSODBWrapperPDU structure is still very early on -- serialization in early stages using TSOVoltronPacket serialization.
+
