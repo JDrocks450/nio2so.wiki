@@ -3,7 +3,7 @@ _Last modified 07/11/2025_
 # Introduction
 What started off as a simple program to read *.uis files (UIScripts) in The Sims Online: Pre-Alpha to see what the game might've looked like during development, quickly unfolded into what it is today as I am writing this. Below you will find a roadmap of what is currently completed, and I still have planned for the future as I continue to resurrect The Sims Online: Pre-Alpha through the project: nio2so
 
-# nio2so.Online Roadmap - Reverse Engineering Voltron
+# History of nio2so.Online - Reverse Engineering Voltron
 ## Milestone 0 - Project Inception
 ### Jan 18, 2024
 * Added TSOCityServer.cs with the HostOnlinePDU and ClientOnlinePDUs to make first contact with Voltron
