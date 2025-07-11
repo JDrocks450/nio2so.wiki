@@ -3,13 +3,13 @@ _Last modified 07/11/2025_
 # Introduction
 What started off as a simple program to read *.uis files (UIScripts) in The Sims Online: Pre-Alpha to see what the game might've looked like during development, quickly unfolded into what it is today as I am writing this. Below you will find a roadmap of what is currently completed, and I still have planned for the future as I continue to resurrect The Sims Online: Pre-Alpha through the project: nio2so
 
-# Roadmap for nio2so.Online - Voltron’s
+# Roadmap for nio2so.Online - TSOHTTP & Voltron
 ## TSOHTTP & TSOHTTPS
 ### AuthLogin.jsp
 * ✅ Authorized Result
 * ✅ Username / Password verification
 * ✅ Errors - Play Rights Expired | Blank Password/Username | Invalid Username
-* ☐ User Database with accounts storing progress - **In Development**
+* User Database with accounts storing progress - **In Development**
 
 ### AvatarDataServlet.jsp
 * ✅ Serve data for a list of up to three (3) avatars (not based on user).
