@@ -2,6 +2,8 @@ _Updated as of 08/05/25 using the latest version of the nio2so Voltron specifica
 
 Here is a complete listing of the Maxis Protocol generated using TSOView2.
 
+Supplemental reading can be found here: [Niotso Wiki - Maxis Protocol](http://wiki.niotso.org/Maxis_Protocol)
+
 # Voltron PDU
 
 ## [TSOVoltronPDU] TSOAnnouncementMsgPDU  - 6 bytes
