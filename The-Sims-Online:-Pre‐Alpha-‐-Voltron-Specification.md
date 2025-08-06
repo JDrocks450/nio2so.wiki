@@ -4,7 +4,7 @@ Here is a complete listing of the Maxis Protocol generated using TSOView2.
 
 Supplemental reading can be found here: [Niotso Wiki - Maxis Protocol](http://wiki.niotso.org/Maxis_Protocol)
 
-# Voltron PDU
+# Voltron PDUs
 
 ## [TSOVoltronPDU] TSOAnnouncementMsgPDU  - 6 bytes
          * TSOPlayerInfoStruct  - 2 bytes
@@ -13,19 +13,19 @@ Supplemental reading can be found here: [Niotso Wiki - Maxis Protocol](http://wi
                      * [TSOVoltronString] String MasterID - 6 bytes
                  * Byte Badge - 1 bytes
                  * Boolean IsAlertable - 1 bytes
-                 * String MessageText - 0 bytes
+             * String MessageText - 0 bytes
 
 ## [TSOVoltronPDU] TSOBCVersionListPDU  - 10 bytes
-         * [TSOVoltronString] String VersionString - 0 bytes
-             * [TSOVoltronString] String Str1 - 0 bytes
-             * UInt32 Arg1 - 4 bytes
+     * [TSOVoltronString] String VersionString - 0 bytes
+     * [TSOVoltronString] String Str1 - 0 bytes
+     * UInt32 Arg1 - 4 bytes
 
 ## [TSOVoltronPDU] TSOChatMessageFailedPDU  - 9 bytes
      * Byte Arg1 - 1 bytes
-         * String Str1 - 0 bytes
-             * String Str2 - 0 bytes
-             * UInt16 Arg2 - 2 bytes
-                 * String Message - 0 bytes
+     * String Str1 - 0 bytes
+     * String Str2 - 0 bytes
+     * UInt16 Arg2 - 2 bytes
+     * String Message - 0 bytes
 
 ## [TSOVoltronPDU] TSOChatMessagePDU  - 9 bytes
      * Byte Arg1 - 1 bytes
@@ -33,7 +33,7 @@ Supplemental reading can be found here: [Niotso Wiki - Maxis Protocol](http://wi
              * [TSOVoltronString] String AriesID - 4 bytes
              * [TSOVoltronString] String MasterID - 6 bytes
          * UInt16 Arg2 - 2 bytes
-             * String Message - 0 bytes
+         * String Message - 0 bytes
 
 ## [TSOVoltronPDU] TSOClientBye  - 6 bytes
          * TSOStatusReasonStruct  - 8 bytes
@@ -56,7 +56,16 @@ Supplemental reading can be found here: [Niotso Wiki - Maxis Protocol](http://wi
      * Byte Arg2 - 1 bytes
 
 ## [TSOVoltronPDU] TSOCreateAndJoinRoomPDU  - 6 bytes
-         * TSOCreateRoomInfo CreateRoomInfo - 0 bytes
+         * TSOCreateRoomInfo  - 26 bytes
+             * String RoomName - 4 bytes
+             * Boolean Unknown - 1 bytes
+             * String Password - 4 bytes
+             * UInt32 MaxOccupancy - 4 bytes
+             * TSORoomIDStruct StageID - 8 bytes
+                 * [TSOVoltronString] String HouseID - 4 bytes
+                 * [TSOVoltronString] String RoomName - 4 bytes
+             * Byte RoomType - 1 bytes
+             * String Group - 4 bytes
 
 ## [TSOVoltronPDU] TSOCreateRoomResponsePDU  - 22 bytes
      * UInt32 StatusCode - 4 bytes
@@ -66,15 +75,15 @@ Supplemental reading can be found here: [Niotso Wiki - Maxis Protocol](http://wi
          * [TSOVoltronString] String RoomName - 4 bytes
 
 ## [TSOVoltronPDU] TSOCreateAvatarNotificationPDU  - 10 bytes
-         * [TSOVoltronString] String AvatarID - 0 bytes
-         * [TSOVoltronString] String AvatarName - 4 bytes
-             * [TSOVoltronString] String AvatarID2 - 0 bytes
+     * [TSOVoltronString] String AvatarID - 0 bytes
+     * [TSOVoltronString] String AvatarName - 4 bytes
+     * [TSOVoltronString] String AvatarID2 - 0 bytes
 
 ## [TSOVoltronPDU] TSODestroyRoomPDU  - 6 bytes
          * TSORoomIDStruct  - 8 bytes
              * [TSOVoltronString] String HouseID - 4 bytes
              * [TSOVoltronString] String RoomName - 4 bytes
-             * [TSOVoltronString] String ReasonText - 0 bytes
+         * [TSOVoltronString] String ReasonText - 0 bytes
 
 ## [TSOVoltronPDU] TSODestroyRoomResponsePDU  - 6 bytes
          * TSOStatusReasonStruct  - 8 bytes
@@ -170,7 +179,7 @@ Supplemental reading can be found here: [Niotso Wiki - Maxis Protocol](http://wi
                          * [TSOVoltronString] String MasterID - 6 bytes
                      * Byte Badge - 1 bytes
                      * Boolean IsAlertable - 1 bytes
-                     * String MessageText - 0 bytes
+                 * String MessageText - 0 bytes
 
 ## [TSOVoltronPDU] TSOGetMPSMessagesPDU  - 6 bytes
 
@@ -384,11 +393,11 @@ Supplemental reading can be found here: [Niotso Wiki - Maxis Protocol](http://wi
      * Byte HeaderByte - 1 bytes
      * UInt32 kMSGID - 4 bytes
      * UInt32 TSOSubMsgCLSID - 4 bytes
-         * [TSOVoltronDBWrapperField] [TSOVoltronString] String HouseIDString - 0 bytes
-         * [TSOVoltronDBWrapperField] UInt32 AvatarID - 4 bytes
-             * LotPosition  - 8 bytes
-                 * UInt32 X - 4 bytes
-                 * UInt32 Y - 4 bytes
+     * [TSOVoltronDBWrapperField] [TSOVoltronString] String HouseIDString - 0 bytes
+     * [TSOVoltronDBWrapperField] UInt32 AvatarID - 4 bytes
+         * LotPosition  - 8 bytes
+             * UInt32 X - 4 bytes
+             * UInt32 Y - 4 bytes
 
 ## [TSOVoltronDBRequestWrapperPDU] TSOBuyLotByAvatarIDResponse  - 55 bytes
      * TSOAriesIDStruct SenderSessionID - 10 bytes
@@ -447,7 +456,7 @@ Supplemental reading can be found here: [Niotso Wiki - Maxis Protocol](http://wi
      * Byte HeaderByte - 1 bytes
      * UInt32 kMSGID - 4 bytes
      * UInt32 TSOSubMsgCLSID - 4 bytes
-         * [TSOVoltronDBWrapperField] [TSOVoltronBodyArray] Byte[] MessageContent - 0 bytes
+     * [TSOVoltronDBWrapperField] [TSOVoltronBodyArray] Byte[] MessageContent - 0 bytes
 
 ## [TSOVoltronDBRequestWrapperPDU] TSODeleteRelationshipRequest  - 35 bytes
      * TSOAriesIDStruct SenderSessionID - 10 bytes
@@ -694,7 +703,7 @@ Supplemental reading can be found here: [Niotso Wiki - Maxis Protocol](http://wi
      * [TSOVoltronDBWrapperField] UInt32 HouseID - 4 bytes
      * [TSOVoltronDBWrapperField] UInt32 ArraySize - 4 bytes
      * [TSOVoltronDBWrapperField] UInt32 ArraySize2 - 4 bytes
-         * [TSOVoltronDBWrapperField] [TSOVoltronBodyArray] Byte[] PNGByteStream - 0 bytes
+     * [TSOVoltronDBWrapperField] [TSOVoltronBodyArray] Byte[] PNGByteStream - 0 bytes
 
 ## [TSOVoltronDBRequestWrapperPDU] TSOGetLotByID_Request  - 39 bytes
      * TSOAriesIDStruct SenderSessionID - 10 bytes
@@ -719,16 +728,16 @@ Supplemental reading can be found here: [Niotso Wiki - Maxis Protocol](http://wi
      * UInt32 kMSGID - 4 bytes
      * UInt32 TSOSubMsgCLSID - 4 bytes
      * [TSOVoltronDBWrapperField] UInt32 LotID - 4 bytes
-         * [TSOVoltronDBWrapperField] [TSOVoltronString] String LotName - 0 bytes
-             * [TSOVoltronDBWrapperField] [TSOVoltronString] String OwnerName - 0 bytes
-                 * LotPosition  - 8 bytes
-                     * UInt32 X - 4 bytes
-                     * UInt32 Y - 4 bytes
-                     * [TSOVoltronDBWrapperField] [TSOVoltronString] String LotDescription - 0 bytes
-                     * [TSOVoltronDBWrapperField] UInt32 Param1 - 4 bytes
-                     * [TSOVoltronDBWrapperField] UInt32 Param2 - 4 bytes
-                     * [TSOVoltronDBWrapperField] UInt32 Param3 - 4 bytes
-                     * [TSOVoltronDBWrapperField] [TSOVoltronBodyArray] Byte[] Garbage1 - 50 bytes
+     * [TSOVoltronDBWrapperField] [TSOVoltronString] String LotName - 0 bytes
+     * [TSOVoltronDBWrapperField] [TSOVoltronString] String OwnerName - 0 bytes
+         * LotPosition  - 8 bytes
+             * UInt32 X - 4 bytes
+             * UInt32 Y - 4 bytes
+         * [TSOVoltronDBWrapperField] [TSOVoltronString] String LotDescription - 0 bytes
+         * [TSOVoltronDBWrapperField] UInt32 Param1 - 4 bytes
+         * [TSOVoltronDBWrapperField] UInt32 Param2 - 4 bytes
+         * [TSOVoltronDBWrapperField] UInt32 Param3 - 4 bytes
+         * [TSOVoltronDBWrapperField] [TSOVoltronBodyArray] Byte[] Garbage1 - 50 bytes
 
 ## [TSOVoltronDBRequestWrapperPDU] TSOGetLotListResponse  - 95 bytes
      * TSOAriesIDStruct SenderSessionID - 10 bytes
@@ -999,8 +1008,8 @@ Supplemental reading can be found here: [Niotso Wiki - Maxis Protocol](http://wi
      * UInt32 TSOSubMsgCLSID - 4 bytes
      * [TSOVoltronDBWrapperField] UInt32 LotID - 4 bytes
      * [TSOVoltronDBWrapperField] UInt32 Param1 - 4 bytes
-         * [TSOVoltronDBWrapperField] [TSOVoltronString] String LotName - 0 bytes
-             * [TSOVoltronDBWrapperField] [TSOVoltronString] String LotDescription - 0 bytes
+     * [TSOVoltronDBWrapperField] [TSOVoltronString] String LotName - 0 bytes
+     * [TSOVoltronDBWrapperField] [TSOVoltronString] String LotDescription - 0 bytes
 
 ## [TSOVoltronDBRequestWrapperPDU] TSOSetMoneyFieldsRequest  - 51 bytes
      * TSOAriesIDStruct SenderSessionID - 10 bytes
