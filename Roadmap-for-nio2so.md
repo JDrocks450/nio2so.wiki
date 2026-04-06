@@ -9,13 +9,13 @@ What started off as a simple program to read *.uis files (UIScripts) in The Sims
 * ✅ Authorized Result
 * ✅ Username / Password verification
 * ✅ Errors - Play Rights Expired | Blank Password/Username | Invalid Username
-* User Database with accounts storing progress - **In Development**
+* ✅ User Database with accounts storing progress - **Completed (nio2so Data Service Update)**
 
 ### AvatarDataServlet.jsp
 * ✅ Serve data for a list of up to three (3) avatars (not based on user).
 * ✅ Documented aspects of the structure of the response schema of this controller.
-* Serve list of avatars based on user account - **Planned**
-* Serve data about each avatar based on a database attached to the user account - **Planned**
+* ✅ Serve list of avatars based on user account - **Completed (nio2so Data Service Update)**
+* ~~ Serve data about each avatar based on a database attached to the user account - **Mostly Completed**
 
 ### ✅ InitialConnect.jsp - Complete
 * ✅ Patch Available! - Direct Client to invoke Buddy.exe to patch the game.
