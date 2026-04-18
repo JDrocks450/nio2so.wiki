@@ -208,11 +208,11 @@ When the user enters the city, the client connects to https://tsocs.tso.ea.com/c
 * The "shardName" GET variable is set to the name of the city (as specified by shard-status.jsp).
 * If the player is entering the city as an existing Sim, the "avatarId" GET variable is set to that avatar's ID. (If the player is instead asking to create a new Sim, no avatarId is specified in the request.)
 
-**ShardSelectorServlet** should verify that the action is legal, generate an avatar id for the newly created Sim (if the player is entering CAS), and respond with either Error-Message, Patch-Result, or Shard-Selection as the root element.
+**ShardSelectorServlet** should verify that the action is legal, generate an avatar id for the newly created Sim (if the player is entering CAS), and respond with either `Error-Message`, `Patch-Result`, or `Shard-Selection` as the root element.
 
-**Error-Message** follows the same format as described in [InitialConnectServlet](http://wiki.niotso.org/Maxis_Protocol#InitialConnectServlet) with the same recognized error number of 132. If shard-status.jsp returns Error-Message, once the user dismisses the error, the user is brought back to the login screen.
+`Error-Message` follows the same format as described in [InitialConnectServlet](http://wiki.niotso.org/Maxis_Protocol#InitialConnectServlet) with the same recognized error number of 132. If shard-status.jsp returns Error-Message, once the user dismisses the error, the user is brought back to the login screen.
 
-**Patch-Result** follows the same format as described in [InitialConnectServlet](http://wiki.niotso.org/Maxis_Protocol#InitialConnectServlet).
+`Patch-Result` follows the same format as described in [InitialConnectServlet](http://wiki.niotso.org/Maxis_Protocol#InitialConnectServlet).
 
 The format of Shard-Selection is as such:
 ```
