@@ -279,5 +279,7 @@ When the player logs out, the client connects to https://tsocs.tso.ea.com/cityse
 
 
 # Notice
+
 **_This is a backup of the Niotso Wiki Page - Maxis Protocol_**
+
 Please see original source of this wiki page [here.](http://wiki.niotso.org/Maxis_Protocol)
