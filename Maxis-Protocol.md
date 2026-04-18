@@ -68,10 +68,11 @@ Error number | Text
 
 
 ### AvatarDataServlet
-After passing InitialConnectServlet, the client connects to https://tsocs.tso.ea.com/cityselector/app/AvatarDataServlet to request the list of avatars. AvatarDataServlet should respond with either Error-Message or The-Sims-Online as the root element of the XML response.
-Error-Message follows the same format as described in [InitialConnectServlet](http://wiki.niotso.org/Maxis_Protocol#InitialConnectServlet) with the same recognized error number of 132. Interestingly, if AvatarDataServlet returns Error-Message, once the user dismisses the error, the user is still brought to the Select-A-Sim screen.
+After passing InitialConnectServlet, the client connects to https://tsocs.tso.ea.com/cityselector/app/AvatarDataServlet to request the list of avatars. AvatarDataServlet should respond with either `Error-Message` or `The-Sims-Online` as the root element of the XML response.
 
-The-Sims-Online provides a list of 0-3 avatars. The format of The-Sims-Online is as follows:
+`Error-Message` follows the same format as described in [InitialConnectServlet](http://wiki.niotso.org/Maxis_Protocol#InitialConnectServlet) with the same recognized error number of 132. Interestingly, if AvatarDataServlet returns `Error-Message`, once the user dismisses the error, the user is still brought to the Select-A-Sim screen.
+
+`The-Sims-Online` provides a list of 0-3 avatars. The format of `The-Sims-Online` is as follows:
 
 ```
 <The-Sims-Online>
@@ -103,7 +104,9 @@ The-Sims-Online provides a list of 0-3 avatars. The format of The-Sims-Online is
 ```
 
 The "Shard-Name" field for each avatar should refer to a shard (city server) defined later in shard-status.jsp.
-Note: Pre-Alpha connects to /cityselector/avatar-data.jsp rather than /cityselector/app/AvatarDataServlet. The format of the The-Sims-Online element in Pre-Alpha is different, shown below:
+
+_**Note: Pre-Alpha connects to /cityselector/avatar-data.jsp rather than /cityselector/app/AvatarDataServlet.**_
+The format of the `The-Sims-Online` element in Pre-Alpha is different, shown below:
 
 ```
 <The-Sims-Online>
@@ -257,17 +260,17 @@ Note: Pre-Alpha connects to /cityselector/shard-selector.jsp rather than /cityse
 
 DeleteAvatarServlet is used for three functions:
 
-* Retiring a Sim (command=delete) - If the player chooses to retire a Sim, the client connects to https://tsocs.tso.ea.com/cityselector/app/DeleteAvatarServlet?command=delete&avatarId= with the "avatarId" GET variable set to the ID of the avatar to be deleted. DeleteAvatarServlet should delete the avatar and respond with either Error-Message, or any arbitrarily-named tag other than Error-Message (such as "<root />" or "<x />"), as the root element. (Note that if there is no root element in the response, the client will display the error "The game has experienced an internal error".)
+* Retiring a Sim (command=delete) - If the player chooses to retire a Sim, the client connects to https://tsocs.tso.ea.com/cityselector/app/DeleteAvatarServlet?command=delete&avatarId= with the "avatarId" GET variable set to the ID of the avatar to be deleted. DeleteAvatarServlet should delete the avatar and respond with either `Error-Message`, or any arbitrarily-named tag other than `Error-Message` (such as "`<root />`" or "`<x />`"), as the root element. _(Note that if there is no root element in the response, the client will display the error "The game has experienced an internal error".)_
 
 * Moving a Sim (command=move) - If the player chooses to move a Sim to another city, the client connects to https://tsocs.tso.ea.com/cityselector/app/DeleteAvatarServlet?command=move&avatarId=&city= with the "avatarId" GET variable set to the ID of the avatar to be moved and the "city" GET variable set to the name of the destination city. DeleteAvatarServlet should move the avatar; the response is the same as for command=delete.
 
 * Moving a Sim (command=primary) - If the player chooses to change his primary Sim, the client connects to https://tsocs.tso.ea.com/cityselector/app/DeleteAvatarServlet?command=primary&avatarId= with the "avatarId" GET variable set to the ID of the new primary Sim.
 
-Error-Message follows the same format as described in [InitialConnectServlet](http://wiki.niotso.org/Maxis_Protocol#InitialConnectServlet) with the same recognized error number of 132.
+`Error-Message` follows the same format as described in [InitialConnectServlet](http://wiki.niotso.org/Maxis_Protocol#InitialConnectServlet) with the same recognized error number of 132.
 
-Afterwards, if the server did not return Error-Message, the client reconnects to [AvatarDataServlet](http://wiki.niotso.org/Maxis_Protocol#AvatarDataServlet) to reload the list of avatars.
+Afterwards, if the server did not return `Error-Message`, the client reconnects to [AvatarDataServlet](http://wiki.niotso.org/Maxis_Protocol#AvatarDataServlet) to reload the list of avatars.
 
-Note that if there is no root element in the response, the client will display the error "The game has experienced an internal error".
+_Note that if there is no root element in the response, the client will display the error "The game has experienced an internal error"._
 
 **_Note: Pre-Alpha connects to /cityselector/delete.jsp rather than /cityselector/app/DeleteAvatarServlet. The server responses are the same._**
 
