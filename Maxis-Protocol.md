@@ -1,6 +1,7 @@
 _This is a backup of the Niotso Wiki._
 -- |
- The creator of this nio2so wiki reserves the ability to update this article with updated information discovered through the nio2so project, where applicable.
+ The creator of this nio2so wiki reserves the ability to update this article with new information discovered through the nio2so project, where applicable. |
+**Please note:** _Niotso_ and _nio2so_ are two separate projects, and mentions of either name is deliberate.
 
 This page describes the protocol for ARIES/Voltron, an MMO framework developed by Kesmai (acquired by Electronic Arts) and used by Maxis for The Sims Online. For the new protocol being developed for Niotso, see [Niotso Protocol](http://wiki.niotso.org/Niotso_-_Protocol).
 
