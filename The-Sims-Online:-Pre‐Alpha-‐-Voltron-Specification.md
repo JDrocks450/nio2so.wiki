@@ -8,8 +8,7 @@ Supplemental reading can be found here: [Niotso Wiki - Maxis Protocol](http://wi
 
 Important Detail | 
 -- |
-Sizes (in bytes) can be variable-length, like strings. Please refer to the individual String implementations (which there are multiple in
-The Sims Online & Pre-Alpha, for more info on how the sizing works. |
+Sizes (in bytes) can be variable-length, like strings. Please refer to the individual String implementations (which there are multiple in The Sims Online & Pre-Alpha, for more info on how the sizing works. |
 
 </p>
 
