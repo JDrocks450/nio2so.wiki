@@ -1,8 +1,17 @@
 _Updated as of 08/05/25 using the latest version of the nio2so Voltron specification._
 
-Here is a complete listing of the Maxis Protocol generated using TSOView2.
+Here is a complete listing of the nio2so implementation of the Maxis Protocol, generated using TSOView2 Interactive Documentation.
 
 Supplemental reading can be found here: [Niotso Wiki - Maxis Protocol](http://wiki.niotso.org/Maxis_Protocol)
+
+<p align="middle">
+
+Important Detail | 
+-- |
+Sizes (in bytes) can be variable-length, like strings. Please refer to the individual String implementations (which there are multiple in
+The Sims Online & Pre-Alpha, for more info on how the sizing works. |
+
+</p>
 
 # Voltron PDUs
 
