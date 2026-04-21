@@ -4,7 +4,7 @@ This reference material is generated from [this directory in the repo.](https://
 
 ## What is a Protocol-Regulator in nio2so
 
-_These handle incoming PDUs by their PDU Type. They can respond with one, or many PDUs. _
+_These handle incoming PDUs by their PDU Type. They can respond with one, or many PDUs._
 
 When a PDU is received from the client in nio2so, the PDU given to the Protocol-Regulator that has a matching Handler function. These are broken-down into three types:
 
