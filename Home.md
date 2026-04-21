@@ -23,7 +23,7 @@ What started off as a simple program to read *.uis files (UIScripts) in The Sims
 * ✅ Serve list of avatars based on user account - **Completed (nio2so Data Service Update)**
 * ~~ Serve data about each avatar based on a database attached to the user account - **Mostly Completed**
 
-### ✅ InitialConnect.jsp - Complete
+### InitialConnect.jsp
 * ✅ Patch Available! - Direct Client to invoke Buddy.exe to patch the game.
 * ✅ Error Result - Custom error messages supported. 
 * ✅ User Authorized - Proceed to next controller.
@@ -36,6 +36,31 @@ What started off as a simple program to read *.uis files (UIScripts) in The Sims
 ### ShardSelectorServlet.jsp
 * ✅ Serve a shard based on what the user selects
 * ✅ Custom IP addresses with port
+
+# The Sims Online: Pre-Alpha
+
+## Voltron Features
+
+### Supported Features
+
+* Arrive at Create-A-Sim
+* Save Avatars to Database from Create-A-Sim (and Edit-A-Sim)
+* Arrive at Map View
+* View other player's profiles
+* View/Edit House profiles
+* Purchase properties
+* Track funds using the Data Service
+* Top 100 Lists (Most Popular Places as well)
+* Searches
+* Lot Thumbnails
+* Lot Offline/Online
+* Player-to-Player Messaging (Letters and Chat Messages)
+* Arrive at the Lot View
+* Designate Client as a host
+* Join an active property as a Client
+* Chat with other players in the room
+* Interact with objects in the room
+* Build a house, save the house to the Data Service
 
 # History of nio2so.Online - Reverse Engineering Voltron
 ## Milestone 0 - Project Inception
@@ -65,3 +90,5 @@ What started off as a simple program to read *.uis files (UIScripts) in The Sims
 * Added the SetCharBlob and InsertCharBlob PDUs
 * Fixed the GetCharByID_Query PDU
 * TSODBWrapperPDU structure is still very early on -- serialization in early stages using TSOVoltronPacket serialization.
+### April 20th, 2026 - Top 100 Protocol completed
+* Added the Top 100 Protocol
