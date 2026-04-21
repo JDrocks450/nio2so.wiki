@@ -41,26 +41,40 @@ What started off as a simple program to read *.uis files (UIScripts) in The Sims
 
 ## Voltron Features
 
-### Supported Features
+### Create-A-Sim (Edit-A-Sim)
 
 * Arrive at Create-A-Sim
-* Save Avatars to Database from Create-A-Sim (and Edit-A-Sim)
+* View all Bodies, Faces, Skin Colors
+* Set description and name
+* Set personality points
+* Save Avatars to Database
+
+### Map View
+
 * Arrive at Map View
-* View other player's profiles
+* View player's profiles
+* "Where's my House?" button
 * View/Edit House profiles
 * Purchase properties
 * Track funds using the Data Service
-* Top 100 Lists (Most Popular Places as well)
-* Searches
+* Top 100 Lists (Most Popular Places filter as well)
+* Avatar/House Searches
 * Lot Thumbnails
 * Lot Offline/Online
 * Player-to-Player Messaging (Letters and Chat Messages)
+* Exit from a room back to Map View
+* Enter Edit-A-Sim from Map View
+* Go back to Select-A-Sim from Map View
+
+### In-Game
+
 * Arrive at the Lot View
-* Designate Client as a host
-* Join an active property as a Client
+* Designate a player as a host (HSB Mode)
+* Join an actively hosted property as a Client
 * Chat with other players in the room
 * Interact with objects in the room
-* Build a house, save the house to the Data Service
+* Build a house
+* Save the house to the Data Service
 
 # History of nio2so.Online - Reverse Engineering Voltron
 ## Milestone 0 - Project Inception
