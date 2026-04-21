@@ -1,6 +1,29 @@
 This reference material is generated from [this directory in the repo.](https://github.com/JDrocks450/nio2so/tree/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.Voltron.PreAlpha.Protocol/Regulator)
 
-# [AvatarProtocol.cs](https://github.com/JDrocks450/nio2so/blob/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.Voltron.PreAlpha.Protocol/Regulator/AvatarProtocol.cs)
+# Context
+
+## What is a Protocol-Regulator in nio2so
+
+_These handle incoming PDUs by their PDU Type. They can respond with one, or many PDUs. _
+
+When a PDU is received from the client in nio2so, the PDU given to the Protocol-Regulator that has a matching Handler function. These are broken-down into three types:
+
+### Three types of Handler Functions:
+
+1. **TSOProtocolHandler** - These are simple TSOVoltron PDUs, deriving from TSOVoltronPacket.cs. They fall into this category if they are not one of the other two.
+2. **TSOProtocolDatabaseHandler** - These are Database PDUs, they derive from [**TSODBRequestWrapper.cs**](https://github.com/JDrocks450/nio2so/blob/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.Voltron.PreAlpha.Protocol/PDU/TSODBRequestWrapper.cs), which in turn derives its logic from TSOVoltronPacket, and therefore is also a TSOVoltron PDU. They have a different structure and format than a normal TSOVoltron PDU and are used primarily in Database operations, hence the name.
+3. [**TSOProtocolDatablobHandler**](https://github.com/JDrocks450/nio2so/blob/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.Voltron.PreAlpha.Protocol/Regulator/TSOProtocol.cs#L29) - These are used specifically in the Simulation of the game. They have Broadcast and Transmit types of Datablob PDUs.
+
+### Protocol-Regulators can do the following things:
+1. Respond to the Client with a PDU it forms
+2. Insert a new PDU into the receiving queue (pass messages to another regulator)
+3. Append a PDU to the end of the receiving queue
+4. Ignore it
+5. Run other code depending on what the needs are.
+
+These regulators have a connection to the **nio2so Data Service** to supply data to the Client.
+
+## Identifying a Protocol-Regulator
 
 ```
     /// <summary>
@@ -9,6 +32,10 @@ This reference material is generated from [this directory in the repo.](https://
     [TSORegulator("AvatarProtocol")]
     internal class AvatarProtocol : TSOProtocol
 ```
+
+nio2so Protocol-Regulators have the `TSORegulator` attribute and inherit _TSOProtocol_.
+
+# [AvatarProtocol.cs](https://github.com/JDrocks450/nio2so/blob/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.Voltron.PreAlpha.Protocol/Regulator/AvatarProtocol.cs)
 
 ## TSOProtocolHandler
 
