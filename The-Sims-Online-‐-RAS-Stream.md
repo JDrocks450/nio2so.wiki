@@ -1,10 +1,17 @@
 # RAS Stream
+This type of stream uses Chunks similar to an IFF file. It contains house data, and it's used in the server when sending the house data to the Client, and when the Client is updating the house data to the server after a change is made.
 
 ## Sample RAS File
 
-A sample RAS Stream file can be [found here](https://github.com/JDrocks450/nio2so/blob/34774bb08f19b9d324619400b1cdf85653793a65/nio2so.TSOTCP.City/Documentation/Local%20Files/UserData/house0006094983.dat), which is a lot the TSOClient has dumped to the disk using the GetHouseBlobByID function in nio2so. 
+### Pre-Alpha Sample
+
+A sample RAS Stream file can be [found here](https://github.com/JDrocks450/nio2so/blob/34774bb08f19b9d324619400b1cdf85653793a65/nio2so.TSOTCP.City/Documentation/Local%20Files/UserData/house0006094983.dat), which is a lot the TSOClient has dumped to the disk from Pre-Alpha using the GetHouseBlobByID and SetHouseBlobByID functions in nio2so.
 
 ## Structure Notes
+
+### New & Improved Structure
+
+_This information is archived from niotso.org_
 
 * Header - Should be "_SAR" (if the file is little-endian)
 * Stream size - Size of the entire file
