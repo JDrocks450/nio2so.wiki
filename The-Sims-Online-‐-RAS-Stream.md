@@ -1,5 +1,9 @@
 # RAS Stream
 
+## Sample RAS File
+
+A sample RAS Stream file can be [found here](https://github.com/JDrocks450/nio2so/blob/34774bb08f19b9d324619400b1cdf85653793a65/nio2so.TSOTCP.City/Documentation/Local%20Files/UserData/house0006094983.dat), which is a lot the TSOClient has dumped to the disk using the GetHouseBlobByID function in nio2so. 
+
 ## Structure Notes
 
 * Header - Should be "_SAR" (if the file is little-endian)
