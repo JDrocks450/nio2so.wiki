@@ -1,5 +1,9 @@
 # TSOData Definition
 
+_Please note: TSOView2 includes a TSOData Definition viewer that you can use to view the structures._
+
+## New & Improved 1.1097.1.0
+
 | Name                                                 | String ID   | Type                  | Class ID   | Integer association   | Floating-point association   |
 |:-----------------------------------------------------|:------------|:----------------------|:-----------|:----------------------|:-----------------------------|
 | AdmitInfo_Lot                                        | 0xB2C6ED04  | Derived struct type   |            | 0                     | 0.5                          |
