@@ -8,6 +8,11 @@ Please explore the rest GitHub and Wiki for more information on what this projec
 Installation Instructions:
 ==========================
 
+## BEFORE DOING ANYTHING
+
+Install .NET 9.0 runtime or later.
+https://dotnet.microsoft.com/en-us/download/dotnet/9.0/runtime
+
 ## Prework
 
 ### 1. EDIT YOUR HOSTS FILE:
