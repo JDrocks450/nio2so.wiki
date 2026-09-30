@@ -30,13 +30,26 @@ Installation Instructions:
  * **(2+)** However many clients (visitors) TSOClient.exe(s) you want to have open at a given time. _Don't use the same client over multiple instances. This will cause problems over fighting for resources (files are saved to UserData which can be locked or overwritten using the same directory)_
 
 ### 4. REPLACE TSOCLIENT.EXE WITH PATCHED VERSIONS
-   For the Server, replace TSOClient.exe with PatchedServer.exe (I would recommend renaming it to TSOClient.exe but I suppose you don't have to)
+  To make a patched TSOClient to host a server, or be a Client, first copy the TSOClient.exe and back it up.
+  Use HxD to patch the application, I cannot distribute pre-patched ones for you.
+   
+  FILE OFFSET 0x1856 is the value in the .data section of the application storing the client type:
+  Change it to: 0x01 for HouseSimServer or 0x02 for TSOClient
 
-   For the Client(s) (visitors), replace TSOClient.exe with PatchedClient.exe  (same recommendation as above)
+  **For the Server**, set the byte above to 0x01, save and use that to host your lot server.
+  
+**For the Client(s)** (visitors), replace TSOClient.exe with the patch byte being 0x02, like above.
+	
+_Again, Back up your installation *.exe(s) just in case !_
 
-	Back up your installation *.exe(s) just in case !
+_Please note: The Patched Server has ONE BYTE changed to designate it as a room Host when you LOAD INTO A LOT THIS AVATAR OWNS (AND IS OFFLINE) (OR PRESS JOIN HOUSE IN SELECT A SIM)._
 
-   **Please note:** _these clients contain fixes to help them run better on your PC. The PatchedServer has ONE BYTE changed to designate it as a room Host when you LOAD INTO A LOT THIS AVATAR OWNS (AND IS OFFLINE) (OR PRESS JOIN HOUSE IN SELECT A SIM) (WHY ARE WE YELLING?)._
+   Do NOT use the same client to both Host and Join. Copy the ENTIRE installation directory for Server patch, and Client patch. As in, you should have ONE installation solely for Client, and one for Server. Failing to do this, both clients as they are operating will fight over saving/loading the same resources to the UserData folder, causing crashes and hangs. (See above)
+
+### 5. TRUST THE HTTPS CERTIFICATE
+   Run the Adjust Certificates script that has been included for you in the release from September 2026 and beyond. 
+
+   Select option 1 to trust the certificate. Your server **WILL NOT** work without doing this.
 
 ## First Run
 
@@ -72,7 +85,7 @@ This batch file will set the URLs of your services. Changing the data-service UR
 ### 4. SETUP YOUR SETTINGS
    The Data Service instance should be showing you a message with where to find your settings. Edit this document to your liking and when ready, restart the server. You may need to restart Voltron as well.
 
-	**Note**: _If using Visual Studio, there is a configuration called "Cluster" that will run all of these in sequence for your convenience (see readme.md on GitHub) _
+**Note:** _If using Visual Studio, there is a configuration called "Cluster" that will run all of these in sequence for your convenience (see readme.md on GitHub)_
 
 ## NORMAL USAGE
 
