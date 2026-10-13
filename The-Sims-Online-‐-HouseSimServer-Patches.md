@@ -1,7 +1,7 @@
 # Notice
 This is a backup of a file initially found on [niotso.org](http://niotso.org/files/housesimserver%20modifications.txt)
 
-# Pre-Alpha:
+# Pre-Alpha (1.3.1.56):
 
 ## TSOClient.exe modifications:
 ```
@@ -53,7 +53,12 @@ TSOServiceClientD_base+0xb50a: Replace "74 07" with "EB 07" (deals with "tuning.
 3CE053BE+2D16DCB3= 69F73071
 ```
 ---
-# New & Improved trial:
+# The Sims Online v1.0 (1.3.2.121)
+---
+---
+# FilePlanet 2004 (1.676.5.0)
+---
+# New & Improved trial (1.1097.1.0):
 
 ## TSOClient.exe modifications:
 ```
