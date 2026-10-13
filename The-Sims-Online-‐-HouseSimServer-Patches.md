@@ -10,7 +10,7 @@ offset 0x1fd11: Replace "74 17" with "eb 17"
 ```
 
 ---
-# Play Test Rating Pending:
+# Play Test Rating Pending (1.3.2.81):
 
 ## TSOClient.exe modifications:
 ```
