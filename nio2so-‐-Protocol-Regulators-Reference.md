@@ -8,24 +8,19 @@ _These handle incoming PDUs by their PDU Type. They can respond with one, or man
 
 When a PDU is received from the client in nio2so, the PDU given to the Protocol-Regulator that has a matching Handler function. These are broken-down into three types:
 
-**All versions of nio2so protocols share this system. The code driving this functionality can be found in the Core library.**
+**All Game-Version Targeting Packs found in nio2so share this system. The code driving this functionality can be found in the Core library.**
 
-# The Sims Online: Pre-Alpha nio2so Protocol:
-
-### Three types of Handler Functions:
-
-1. **TSOProtocolHandler** - These are simple TSOVoltron PDUs, deriving from [**TSOVoltronPacket**](https://github.com/JDrocks450/nio2so/blob/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.TSOTCP.Voltron.Protocol/TSO/TSOVoltronPacket.cs). They fall into this category if they are not one of the other two.
-2. **TSOProtocolDatabaseHandler** - These are Database PDUs, they derive from [**TSODBRequestWrapper.cs**](https://github.com/JDrocks450/nio2so/blob/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.Voltron.PreAlpha.Protocol/PDU/TSODBRequestWrapper.cs), which in turn derives its logic from TSOVoltronPacket, and therefore is also a TSOVoltron PDU. They have a different structure and format than a normal TSOVoltron PDU and are used primarily in Database operations, hence the name.
-3. [**TSOProtocolDatablobHandler**](https://github.com/JDrocks450/nio2so/blob/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.Voltron.PreAlpha.Protocol/Regulator/TSOProtocol.cs#L29) - These are used specifically in the Simulation of the game. They have [**Broadcast**](https://github.com/JDrocks450/nio2so/blob/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.Voltron.PreAlpha.Protocol/PDU/Datablob/TSOBroadcastDatablobPDU.cs) and [**Transmit**](https://github.com/JDrocks450/nio2so/blob/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.Voltron.PreAlpha.Protocol/PDU/Datablob/TSOTransmitDatablobPacket.cs) types of Datablob PDUs.
-
-### Protocol-Regulators can do the following things:
+### Protocol-Regulators can do some of the following things:
 1. Respond to the Client with a PDU it forms
 2. Insert a new PDU into the receiving queue (pass messages to another regulator)
 3. Append a PDU to the end of the receiving queue
 4. Ignore it
-5. Run other code depending on what the needs are.
+5. Run specialized code per-PDU type.
+6. Make use of Voltron Server Services (nio2so Data Service, ClientSessionService, etc.)
+7. Invoke a function of another Protocol-Regulator registered to this Voltron Server
+8. Send Aries Packets (TSOTCPPacket.cs)
 
-These regulators have a connection to the **nio2so Data Service** to supply data to the Client.
+These regulators have a connection to the **nio2so Data Service** to supply data to the Client (as stated, is a Server Service)
 
 ## Identifying a Protocol-Regulator
 
@@ -38,6 +33,18 @@ These regulators have a connection to the **nio2so Data Service** to supply data
 ```
 
 nio2so Protocol-Regulators have the `TSORegulator` attribute and inherit [**TSOProtocol (TSORegulatorBase)**](https://github.com/JDrocks450/nio2so/blob/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.TSOTCP.Voltron.Protocol/TSO/Regulator/TSORegulatorBase.cs).
+
+# The Sims Online: Pre-Alpha nio2so Protocol:
+
+The Pre-Alpha protocol has some special functionality not found in other Game-Version Targeting Packs (Protocols)
+
+### Three types of Handler Functions:
+
+1. **TSOProtocolHandler** - These are simple TSOVoltron PDUs, deriving from [**TSOVoltronPacket**](https://github.com/JDrocks450/nio2so/blob/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.TSOTCP.Voltron.Protocol/TSO/TSOVoltronPacket.cs). They fall into this category if they are not one of the other two.
+2. **TSOProtocolDatabaseHandler** - These are Database PDUs, they derive from [**TSODBRequestWrapper.cs**](https://github.com/JDrocks450/nio2so/blob/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.Voltron.PreAlpha.Protocol/PDU/TSODBRequestWrapper.cs), which in turn derives its logic from TSOVoltronPacket, and therefore is also a TSOVoltron PDU. They have a different structure and format than a normal TSOVoltron PDU and are used primarily in Database operations, hence the name.
+3. [**TSOProtocolDatablobHandler**](https://github.com/JDrocks450/nio2so/blob/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.Voltron.PreAlpha.Protocol/Regulator/TSOProtocol.cs#L29) - These are used specifically in the Simulation of the game. They have [**Broadcast**](https://github.com/JDrocks450/nio2so/blob/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.Voltron.PreAlpha.Protocol/PDU/Datablob/TSOBroadcastDatablobPDU.cs) and [**Transmit**](https://github.com/JDrocks450/nio2so/blob/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.Voltron.PreAlpha.Protocol/PDU/Datablob/TSOTransmitDatablobPacket.cs) types of Datablob PDUs.
+
+## Technical Reference Material
 
 # [AvatarProtocol.cs](https://github.com/JDrocks450/nio2so/blob/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.Voltron.PreAlpha.Protocol/Regulator/AvatarProtocol.cs)
 
