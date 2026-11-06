@@ -12,7 +12,9 @@ Sizes (in bytes) can be variable-length, like strings. Please refer to the indiv
 
 </p>
 
+# The Sims Online: Pre-Alpha Voltron Protocol Reference
 
+_This is not official, this is a reimplementation meant to be compatible with the original game binary._
 
 ## [TSOVoltronPDU] TSOAnnouncementMsgPDU  - 6 bytes
 ```
