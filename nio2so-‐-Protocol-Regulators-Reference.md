@@ -8,6 +8,10 @@ _These handle incoming PDUs by their PDU Type. They can respond with one, or man
 
 When a PDU is received from the client in nio2so, the PDU given to the Protocol-Regulator that has a matching Handler function. These are broken-down into three types:
 
+**All versions of nio2so protocols share this system. The code driving this functionality can be found in the Core library.**
+
+# The Sims Online: Pre-Alpha nio2so Protocol:
+
 ### Three types of Handler Functions:
 
 1. **TSOProtocolHandler** - These are simple TSOVoltron PDUs, deriving from [**TSOVoltronPacket**](https://github.com/JDrocks450/nio2so/blob/88ca3c67e4b54aca5c0a3f416b45b4941899f906/nio2so.TSOTCP.Voltron.Protocol/TSO/TSOVoltronPacket.cs). They fall into this category if they are not one of the other two.
