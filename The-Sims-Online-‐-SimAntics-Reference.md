@@ -419,13 +419,26 @@ The lhsdata, lhsowner, rhsdata and rhsowner are scopes as described here. Possib
 
 ## 3 - Report Metric
 ## 4 - grab
+
+Grab attempts to 'pick-up' the stack object, putting it in the target object field. Someday we will need two target slots so people can use both hands.
+
 ## 5 - drop
 
 `Drop attempts to place the target object on an adjacent tile, starting in front.`
 
 ## 6 - Change Suit/Accessory
 ## 7 - Refresh
+
+Mark an object to be redrawn or have the lighting map of its room updated.
+
+Update: (`my` or `stack object's`) `graphic`, `lighting contribution` or `room score contribution`
+
 ## 8 - Random Number
+
+Generates a random number from 0 (inclusive) to less than a given value from various sources including a literal value.
+
+You can put this value into various places including temp 0.
+
 ## 9 - burn
 ## 10 - Sims1.0 tutorial
 
