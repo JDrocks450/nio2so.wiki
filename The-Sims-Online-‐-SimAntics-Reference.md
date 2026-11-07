@@ -64,10 +64,109 @@ You can think of primitives as having the following return values. GOTO_TRUE, GO
 
 The documentation below for primitives and their operands is correct for The Sims Online. The Sims 1 operands may be slightly different.
 
-### 0 - Sleep
+## 0 - Sleep
 Changes the current virtual thread's state to sleeping. Operand 4 and 5 (5 and 6 if counting from 1) contains the number of ticks to sleep for.
-### 1 - Generic Sims Online Call
-### 2 - Expression
+## 1 - Generic Sims Online Call
+
+Calls a function implemented in the executable.
+
+`Call the simulation function`
+
+### House Tutorial Complete
+
+Clears the tutorial flag and saves so that the house may now be continued by the user.
+
+### Swap My and Stack Object's Slots
+
+Place Me into Stack Object's slot and Stack Object into my slot. Stack Object and Me must both be sims.
+
+### Set Action Icon to Stack Object
+
+Set the icon of my current action to the Stack Object's thumbnail.
+
+### DO NOT USE!
+
+_This maps to the restore centered camera function. It appears in the Pre-Alpha version, this should not be used._
+
+If the center function was used recently, centers the main game view to where it was before that call.
+
+### Add to Family
+
+Adds the neighbor with id in stack object to the current family.
+
+### Combine Assets of Family in Temp 0
+
+Adds the net worth of the family in Temp 0 to the current family.
+
+### Remove from Family
+
+Removes the neighbor specified in the stack object from the current family.
+
+### Depracated - Make New Neighbor
+
+_Spelling mistakes present in Edith._
+
+No longer implemented. Tree error. Make a copy of the neighbor id in the stack object. New neighbor id is also returned in the stack object.
+
+### Family Tutorial Complete
+
+Marks the family tutorial as being finishes.
+
+_Spelling mistake present in Edith._
+
+### Architecture Tutorial Complete
+
+Marks the architecture tutorial as completed.
+
+### Disable Build Buy
+
+Temporarily disables the build and buy buttons in the user interface. Only to be used in special situations. 
+
+### Enable Build Buy
+
+### Get Distance to Camera in Temp 0
+
+### Abort Interactions
+
+### House Radio Station := Temp 0
+
+### My Routing Footprint := Temp 0
+
+### Change Normal Outfit
+
+### Get Interaction Result
+
+### Set Interaction Result
+
+### Do I Own This Object?
+
+### Does the Local Machine Sim Own Me?
+
+### Make Me Stack Object's Owner
+
+### Get Permissions
+
+### Set Permissions
+
+### Ask Stack Object to be Roommate
+
+### Leave Lot
+
+### Am I Host?
+
+### Kickout Roommate
+
+### Kickout Visitor
+
+### Stack Object Owner ID
+
+### Create Cheat Neighbor
+
+### 
+ 
+
+## 2 - Expression
+
 Performs a logical or mathematical expression. The operator value describes what type of expression to perform and the other values determine the left and right hand side of the expression.
 
 Operand:
@@ -255,50 +354,52 @@ The lhsdata, lhsowner, rhsdata and rhsowner are scopes as described here. Possib
     </tbody>
 </table>
 
-### 3 - Report Metric
-### 4 - grab
-### 5 - drop
+## 3 - Report Metric
+## 4 - grab
+## 5 - drop
 
 `Drop attempts to place the target object on an adjacent tile, starting in front.`
 
-### 6 - Change Suit/Accessory
-### 7 - Refresh
-### 8 - Random Number
-### 9 - burn
-### 10 - Sims1.0 tutorial
+## 6 - Change Suit/Accessory
+## 7 - Refresh
+## 8 - Random Number
+## 9 - burn
+## 10 - Sims1.0 tutorial
+
 This primitive isn't used in any of the behaviors found in The Sims Online.
-### 11 - Get Distance To
-### 12 - Get Direction To
-### 13 - Push Interaction
-### 14 - Find Best Object for Function
-### 15 - Break Point
-### 16 - Find Location For
-### 17 - idle for input
+
+## 11 - Get Distance To
+## 12 - Get Direction To
+## 13 - Push Interaction
+## 14 - Find Best Object for Function
+## 15 - Break Point
+## 16 - Find Location For
+## 17 - idle for input
 
 Changes the current virtual thread's state to idle. Operand 4 and 5 (5 and 6 if counting from 1) contains the number of ticks to idle for, and if operand 6 and 7 (7 and 8 if counting from 1) are non-zero, this state is interruptable (meaning that a new function can be invoked on the stack at any time).
 
-### 18 - Remove Object Instance
-### 19 - make new character
-### 20 - Run Functional Tree
-### 21 - show string
-### 22 - look towards
-### 23 - Play Sound Event
-### 24 - old relationship
-### 25 - Transfer Funds
-### 26 - Relationship
-### 27 - Go To Relative Position
+## 18 - Remove Object Instance
+## 19 - make new character
+## 20 - Run Functional Tree
+## 21 - show string
+## 22 - look towards
+## 23 - Play Sound Event
+## 24 - old relationship
+## 25 - Transfer Funds
+## 26 - Relationship
+## 27 - Go To Relative Position
 
 `Goto the stack object and stand [Position] it.`
 
 `Face [Direction]`
 
-#### With these flags:
+### With these flags:
 
 `Call Failure Tree`
 
 `Require Same Altitude`
 
-#### Options (`[Position]`)
+### Options (`[Position]`)
 
 * On top of (Route directly onto the object tile)
 * Anywhere near (Route to any open adjacent tile)
@@ -311,7 +412,7 @@ Changes the current virtual thread's state to idle. Operand 4 and 5 (5 and 6 if 
 * To the left of
 * In front and to the left of
 
-#### Facing Direction Options (`[Direction]`)
+### Facing Direction Options (`[Direction]`)
 
 * Facing
 * Any direction
@@ -324,47 +425,55 @@ Changes the current virtual thread's state to idle. Operand 4 and 5 (5 and 6 if 
 * 90° right of opposing direction
 * 45° left of same direction
 
-### 28 - Run Tree by Name
-### 29 - Set Motive Change
-### 30 - Syslog
-### 31 - Set to Next
-### 32 - Test Object Type
-### 33 - find 5 worst motives
-### 34 - ui effect
-### 35 - Special Effect
-### 36 - Dialog - Private Strings
-### 37 - Test Sim Interacting With
-### 38 - Dialog - Global Strings
-### 39 - Dialog - Semi-Global Strings
-### 40 - OnlineJobsCall
-### 41 - Set Balloon/Headline
-### 42 - Create New Object Instance
-### 43 - drop onto
-### 44 - Animate Sim
-### 45 - Go To Routing Slot
-### 46 - Snap
-### 47 - reach
-### 48 - Stop ALL Sounds
-### 49 - Notify the Stack Object out of Idle
-### 50 - Add/Change the Action String
-### 51 - prim 51 - (used in Sims 2.0)
+## 28 - Run Tree by Name
+## 29 - Set Motive Change
+## 30 - Syslog
+## 31 - Set to Next
+## 32 - Test Object Type
+## 33 - find 5 worst motives
+## 34 - ui effect
+## 35 - Special Effect
+## 36 - Dialog - Private Strings
+## 37 - Test Sim Interacting With
+## 38 - Dialog - Global Strings
+## 39 - Dialog - Semi-Global Strings
+## 40 - OnlineJobsCall
+## 41 - Set Balloon/Headline
+## 42 - Create New Object Instance
+## 43 - drop onto
+## 44 - Animate Sim
+## 45 - Go To Routing Slot
+## 46 - Snap
+## 47 - reach
+## 48 - Stop ALL Sounds
+## 49 - Notify the Stack Object out of Idle
+## 50 - Add/Change the Action String
+## 51 - prim 51 - (used in Sims 2.0)
+
 This primitive isn't used in any of the behaviors found in The Sims Online.
-### 52 - prim 52 - (used in Sims 2.0)
+
+## 52 - prim 52 - (used in Sims 2.0)
+
 This primitive isn't used in any of the behaviors found in The Sims Online.
-### 53 - prim 53 - (used in Sims 2.0)
+
+## 53 - prim 53 - (used in Sims 2.0)
+
 This primitive isn't used in any of the behaviors found in The Sims Online.
-### 54 - prim 54 - (used in Sims 2.0)
+
+## 54 - prim 54 - (used in Sims 2.0)
+
 This primitive isn't used in any of the behaviors found in The Sims Online.
-### 55 - Sync Field
-### 56 - Ownership
-### 57 - Start Persistant Dialog
-### 58 - End Persistant Dialog
-### 59 - Update Persistant Dialog
-### 60 - Poll Persistant Dialog
-### 61 - Send Maxis Letter
-### 62 - Invoke Plugin
-### 63 - Get Terrain Info
-### 64 - Leave Lot and Goto
-### 65 - Find Best Action
-### 66 - Set Dynamic Object Name
-### 67 - Inventory Operations
+
+## 55 - Sync Field
+## 56 - Ownership
+## 57 - Start Persistant Dialog
+## 58 - End Persistant Dialog
+## 59 - Update Persistant Dialog
+## 60 - Poll Persistant Dialog
+## 61 - Send Maxis Letter
+## 62 - Invoke Plugin
+## 63 - Get Terrain Info
+## 64 - Leave Lot and Goto
+## 65 - Find Best Action
+## 66 - Set Dynamic Object Name
+## 67 - Inventory Operations
