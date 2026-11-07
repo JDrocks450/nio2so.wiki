@@ -12,7 +12,7 @@ Please see the following topics for more information on SimAntics, especially in
 
 For The Sims 2, you can visit: [The Sims Wiki](https://modthesims.info/wiki.php?title=SimAntics)
 
-SimAntics Wikidot: [SimAntics Wiki](]https://simantics.wikidot.com/wiki:primitives)
+SimAntics Wikidot: [SimAntics Wiki](https://simantics.wikidot.com/wiki:primitives)
 
 # Edith
 
