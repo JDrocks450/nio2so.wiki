@@ -64,6 +64,8 @@ You can think of primitives as having the following return values. GOTO_TRUE, GO
 
 **The documentation below for primitives and their operands is correct for The Sims Online. The Sims 1 operands may be slightly different.**
 
+**Descriptions of each Primitive are taken from Pre-Alpha Edith.**
+
 ## 0 - Sleep
 
 Changes the current virtual thread's state to sleeping. Operand 4 and 5 (5 and 6 if counting from 1) contains the number of ticks to sleep for.
@@ -465,9 +467,9 @@ Changes the current virtual thread's state to idle. Operand 4 and 5 (5 and 6 if 
 ## 26 - Relationship
 ## 27 - Go To Relative Position
 
-`Goto the stack object and stand [Position] it.`
+Goto the stack object and stand `[Position]` it.
 
-`Face [Direction]`
+Face `[Direction]`
 
 ### With these flags:
 
@@ -475,7 +477,7 @@ Changes the current virtual thread's state to idle. Operand 4 and 5 (5 and 6 if 
 
 `Require Same Altitude`
 
-### Options (`[Position]`)
+### `[Position]` Options
 
 * On top of (Route directly onto the object tile)
 * Anywhere near (Route to any open adjacent tile)
@@ -488,7 +490,7 @@ Changes the current virtual thread's state to idle. Operand 4 and 5 (5 and 6 if 
 * To the left of
 * In front and to the left of
 
-### Facing Direction Options (`[Direction]`)
+### `[Direction]` Options
 
 * Facing
 * Any direction
