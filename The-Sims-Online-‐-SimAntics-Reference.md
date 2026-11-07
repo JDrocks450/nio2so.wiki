@@ -10,7 +10,9 @@ Development of SimAntics was coordinated by Jamie Doornbos with the help of Patr
 
 Please see the following topics for more information on SimAntics, especially in games that aren't related to this project:
 
-For The Sims 2, you visit: [The Sims Wiki](https://modthesims.info/wiki.php?title=SimAntics)
+For The Sims 2, you can visit: [The Sims Wiki](https://modthesims.info/wiki.php?title=SimAntics)
+
+SimAntics Wikidot: https://simantics.wikidot.com/wiki:primitives
 
 # Edith
 
