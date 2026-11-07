@@ -62,13 +62,17 @@ Instructions are executed synchronously within the thread until something yields
 
 You can think of primitives as having the following return values. GOTO_TRUE, GOTO_FALSE, ERROR, GOTO_TRUE_YIELD, GOTO_FALSE_YIELD.
 
-The documentation below for primitives and their operands is correct for The Sims Online. The Sims 1 operands may be slightly different.
+**The documentation below for primitives and their operands is correct for The Sims Online. The Sims 1 operands may be slightly different.**
 
 ## 0 - Sleep
+
 Changes the current virtual thread's state to sleeping. Operand 4 and 5 (5 and 6 if counting from 1) contains the number of ticks to sleep for.
+
 ## 1 - Generic Sims Online Call
 
-Calls a function implemented in the executable.
+**Documentation for Pre-Alpha only. Descriptions taken from Edith except in Italics.**
+
+_Calls a function implemented in the executable._
 
 `Call the simulation function`
 
@@ -124,43 +128,85 @@ Temporarily disables the build and buy buttons in the user interface. Only to be
 
 ### Enable Build Buy
 
+After the disable call has been made, re-enables the build and buy buttons in the user interface. Only to be used in special situations.
+
 ### Get Distance to Camera in Temp 0
+
+For the stack object, computes the integer that in temp 0 that varies increasingly the further the object is from the camera.
 
 ### Abort Interactions
 
+Aborts all interactions associated with the stack object.
+
 ### House Radio Station := Temp 0
+
+Sets the global house radio station to the number provided in temp 0.
 
 ### My Routing Footprint := Temp 0
 
+Sets the footprint extension of me to the value in temp 0
+
 ### Change Normal Outfit
+
+Changes the normal suit of the person to the next available suit.
 
 ### Get Interaction Result
 
+Returns True for good, False for Bad.
+
 ### Set Interaction Result
+
+Not implemented yet.
 
 ### Do I Own This Object?
 
+Checks to see if ME is the Stack Object's Owner.
+
 ### Does the Local Machine Sim Own Me?
+
+_Blank._
 
 ### Make Me Stack Object's Owner
 
+_Blank._
+
 ### Get Permissions
+
+Returns in Temp 0 the per-instance permissions bitmask for stack object interaction (index in Temp 0)
 
 ### Set Permissions
 
+Set or Create per-instance permissions bitmask for stack object interaction (index in Temp 0, permissions in Temp 1) 
+
 ### Ask Stack Object to be Roommate
+
+Sends request for the Stack Object Person (SOP) to move in. This will clear Temp 0 of SOP. The Edith tree must poll Temp 0 for a positive or negative response. Positive indicates move in. Negative indicates no move in. 
 
 ### Leave Lot
 
+Invokes the 'Leave Lot' protocols.
+
 ### Am I Host?
+
+This is a temporary, we found it in the list.
+
+_No idea why this description is here._
 
 ### Kickout Roommate
 
+Attempt to kick out a roommate. 
+
 ### Kickout Visitor
+
+Kickout Visitor
 
 ### Stack Object Owner ID
 
+Returns the stack object's owner id in temp 0
+
 ### Create Cheat Neighbor
+
+_Blank._
 
 ### 
  
