@@ -74,9 +74,7 @@ Changes the current virtual thread's state to sleeping. Operand 4 and 5 (5 and 6
 
 **Documentation for Pre-Alpha only. Descriptions taken from Edith except in Italics.**
 
-_Calls a function implemented in the executable._
-
-`Call the simulation function`
+Call the simulation function _(Calls a function implemented in the executable)_
 
 ### House Tutorial Complete
 
