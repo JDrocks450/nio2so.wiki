@@ -255,10 +255,12 @@ The lhsdata, lhsowner, rhsdata and rhsowner are scopes as described here. Possib
     </tbody>
 </table>
 
-
 ### 3 - Report Metric
 ### 4 - grab
 ### 5 - drop
+
+`Drop attempts to place the target object on an adjacent tile, starting in front.`
+
 ### 6 - Change Suit/Accessory
 ### 7 - Refresh
 ### 8 - Random Number
@@ -272,7 +274,9 @@ This primitive isn't used in any of the behaviors found in The Sims Online.
 ### 15 - Break Point
 ### 16 - Find Location For
 ### 17 - idle for input
+
 Changes the current virtual thread's state to idle. Operand 4 and 5 (5 and 6 if counting from 1) contains the number of ticks to idle for, and if operand 6 and 7 (7 and 8 if counting from 1) are non-zero, this state is interruptable (meaning that a new function can be invoked on the stack at any time).
+
 ### 18 - Remove Object Instance
 ### 19 - make new character
 ### 20 - Run Functional Tree
@@ -283,6 +287,43 @@ Changes the current virtual thread's state to idle. Operand 4 and 5 (5 and 6 if 
 ### 25 - Transfer Funds
 ### 26 - Relationship
 ### 27 - Go To Relative Position
+
+`Goto the stack object and stand [Position] it.`
+
+`Face [Direction]`
+
+#### With these flags:
+
+`Call Failure Tree`
+
+`Require Same Altitude`
+
+#### Options (`[Position]`)
+
+* On top of (Route directly onto the object tile)
+* Anywhere near (Route to any open adjacent tile)
+* In front of
+* Front and to the right of
+* To the right of
+* Behind and to the right of
+* Behind
+* Behind and to the left of
+* To the left of
+* In front and to the left of
+
+#### Facing Direction Options (`[Direction]`)
+
+* Facing
+* Any direction
+* Same direction
+* 45° right of same direction
+* 90° right of the same direction
+* 45° left of opposing direction
+* Opposing direction
+* 45° right of opposing direction
+* 90° right of opposing direction
+* 45° left of same direction
+
 ### 28 - Run Tree by Name
 ### 29 - Set Motive Change
 ### 30 - Syslog
