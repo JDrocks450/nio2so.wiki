@@ -66,7 +66,9 @@ You can think of primitives as having the following return values. GOTO_TRUE, GO
 
 **The documentation below for primitives and their operands is correct for The Sims Online. The Sims 1 operands may be slightly different.**
 
-**Descriptions of each Primitive are taken from Pre-Alpha Edith.**
+| Did you know? |
+| --- |
+| The descriptions of each Primitive are taken from Pre-Alpha Edith's Edit Primitive Dialog. For specific implementation information, like OpCodes, you can refer to the Wiki linked above. |
 
 ## 0 - Sleep
 
