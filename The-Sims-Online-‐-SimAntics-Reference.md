@@ -53,3 +53,277 @@ In the **Pre-Alpha version of The Sims Online** (which was leaked on February 18
 `nosound UseDBHostLayer lUKEnglish lFrench lGerman lItalian lSpanish lDutch lDanish lSwedish lNorwegian lFinnish lHebrew lRussian lPortuguese lJapanese lPolish lSimplifiedChinese lTraditionalChinese lThai lKorean lUSEnglish f r1024x768 3dhardware skip_memcheck skip_verify testmusic tuning_obj_depreciation skip_intro software_intro no_thread_init record replay nonetwork debug_objects rebuild_catalog non_us_locale show_init_progress soundguys no_autosave TestWindow factory`
 
 _NoNetwork works in every version of the game in our possession until the New & Improved US boxed version (Version: 1.1097.1.0)._
+
+# Primitives
+
+In SimAntics, the opcode of an instruction can either refer to a built-in command, known as a primitive, or to a subroutine. The subroutines can be privates (belong to the object) semiglobals or globals. A private will have an opcode >= 4096 and a private will have an opcode >= 256.
+
+Instructions are executed synchronously within the thread until something yields the thread, an error is fired or the stack becomes empty. An example of this is the Animate Sim primitive. In the behaviours found in the game, this primitive often has a loopback on the false branch which points back to itself. The primitive returns true if the animation is complete and false if it is not. The false then loops back to the Animate Sim primitive to run the next frame. If this code was executed synchronously no animations would ever be observed. Therefore some primitives yield the thread.
+
+You can think of primitives as having the following return values. GOTO_TRUE, GOTO_FALSE, ERROR, GOTO_TRUE_YIELD, GOTO_FALSE_YIELD.
+
+The documentation below for primitives and their operands is correct for The Sims Online. The Sims 1 operands may be slightly different.
+
+### 0 - Sleep
+Changes the current virtual thread's state to sleeping. Operand 4 and 5 (5 and 6 if counting from 1) contains the number of ticks to sleep for.
+### 1 - Generic Sims Online Call
+### 2 - Expression
+Performs a logical or mathematical expression. The operator value describes what type of expression to perform and the other values determine the left and right hand side of the expression.
+
+Operand:
+
+<table>
+  <thead>
+    <tr>
+      <th align="left">Offset:</th>
+      <th align="center">0</th>
+      <th align="center">1</th>
+      <th align="center">2</th>
+      <th align="center">3</th>
+      <th align="center">4</th>
+      <th align="center">5</th>
+      <th align="center">6</th>
+      <th align="center">7</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td ><b>Meaning:</b></td>
+      <td colspan="2" align="center">LhsData</td>
+      <td colspan="2" align="center">RhsData</td>
+      <td align="center">IsSigned</td>
+      <td align="center">Operator</td>
+      <td align="center">LhsOwner</td>
+      <td align="center">RhsOwner</td>
+    </tr>
+  </tbody>
+</table>
+
+
+The lhsdata, lhsowner, rhsdata and rhsowner are scopes as described here. Possible values for operator:
+
+<table >
+    <tbody>
+        <tr>
+            <th> id
+            </th>
+            <th> name
+            </th>
+            <th> notes
+            </th>
+        </tr>
+        <tr>
+            <td> 0
+            </td>
+            <td> &gt;
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 1
+            </td>
+            <td> &lt;
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 2
+            </td>
+            <td> ==
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 3
+            </td>
+            <td> +=
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 4
+            </td>
+            <td> -=
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 5
+            </td>
+            <td> =
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 6
+            </td>
+            <td> *=
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 7
+            </td>
+            <td> /=
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 8
+            </td>
+            <td> IsFlagSet
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 9
+            </td>
+            <td> SetFlag
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 10
+            </td>
+            <td> ClearFlag
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 11
+            </td>
+            <td> ++ then &lt;
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 12
+            </td>
+            <td>&nbsp;%=
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 13
+            </td>
+            <td> &amp;=
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 14
+            </td>
+            <td> &gt;=
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 15
+            </td>
+            <td> &lt;=
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 16
+            </td>
+            <td>&nbsp;!=
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 17
+            </td>
+            <td> -- then &gt;
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 18
+            </td>
+            <td> Push
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td> 19
+            </td>
+            <td> Pop
+            </td>
+            <td></td>
+        </tr>
+    </tbody>
+</table>
+
+
+### 3 - Report Metric
+### 4 - grab
+### 5 - drop
+### 6 - Change Suit/Accessory
+### 7 - Refresh
+### 8 - Random Number
+### 9 - burn
+### 10 - Sims1.0 tutorial
+This primitive isn't used in any of the behaviors found in The Sims Online.
+### 11 - Get Distance To
+### 12 - Get Direction To
+### 13 - Push Interaction
+### 14 - Find Best Object for Function
+### 15 - Break Point
+### 16 - Find Location For
+### 17 - idle for input
+Changes the current virtual thread's state to idle. Operand 4 and 5 (5 and 6 if counting from 1) contains the number of ticks to idle for, and if operand 6 and 7 (7 and 8 if counting from 1) are non-zero, this state is interruptable (meaning that a new function can be invoked on the stack at any time).
+### 18 - Remove Object Instance
+### 19 - make new character
+### 20 - Run Functional Tree
+### 21 - show string
+### 22 - look towards
+### 23 - Play Sound Event
+### 24 - old relationship
+### 25 - Transfer Funds
+### 26 - Relationship
+### 27 - Go To Relative Position
+### 28 - Run Tree by Name
+### 29 - Set Motive Change
+### 30 - Syslog
+### 31 - Set to Next
+### 32 - Test Object Type
+### 33 - find 5 worst motives
+### 34 - ui effect
+### 35 - Special Effect
+### 36 - Dialog - Private Strings
+### 37 - Test Sim Interacting With
+### 38 - Dialog - Global Strings
+### 39 - Dialog - Semi-Global Strings
+### 40 - OnlineJobsCall
+### 41 - Set Balloon/Headline
+### 42 - Create New Object Instance
+### 43 - drop onto
+### 44 - Animate Sim
+### 45 - Go To Routing Slot
+### 46 - Snap
+### 47 - reach
+### 48 - Stop ALL Sounds
+### 49 - Notify the Stack Object out of Idle
+### 50 - Add/Change the Action String
+### 51 - prim 51 - (used in Sims 2.0)
+This primitive isn't used in any of the behaviors found in The Sims Online.
+### 52 - prim 52 - (used in Sims 2.0)
+This primitive isn't used in any of the behaviors found in The Sims Online.
+### 53 - prim 53 - (used in Sims 2.0)
+This primitive isn't used in any of the behaviors found in The Sims Online.
+### 54 - prim 54 - (used in Sims 2.0)
+This primitive isn't used in any of the behaviors found in The Sims Online.
+### 55 - Sync Field
+### 56 - Ownership
+### 57 - Start Persistant Dialog
+### 58 - End Persistant Dialog
+### 59 - Update Persistant Dialog
+### 60 - Poll Persistant Dialog
+### 61 - Send Maxis Letter
+### 62 - Invoke Plugin
+### 63 - Get Terrain Info
+### 64 - Leave Lot and Goto
+### 65 - Find Best Action
+### 66 - Set Dynamic Object Name
+### 67 - Inventory Operations
