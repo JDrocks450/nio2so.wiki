@@ -1,6 +1,12 @@
 # TSOData Definition
 
-_Please note: TSOView2 includes a TSOData Definition viewer that you can use to view the structures._
+<p align="center">
+<img width="550" alt="TSOView2 Image" src="https://github.com/user-attachments/assets/dfe7a649-b135-4ca8-adbb-9215311297a9" />
+</p>
+<p align="center">
+<i>TSOView2 includes a TSOData Definition Viewer that you can use to view these structures.</i>
+</p>
+
 
 ## New & Improved 1.1097.1.0
 
