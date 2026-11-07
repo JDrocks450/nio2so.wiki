@@ -162,9 +162,17 @@ Not implemented yet.
 
 Checks to see if ME is the Stack Object's Owner.
 
+|**Notes:**|
+|---|
+|This is used in various objects, even the Garden Gnome! It will check if you're the owner of the object for the `Kick` interaction to be available.|
+
 ### Does the Local Machine Sim Own Me?
 
 _Blank._
+
+|**Notes:**|
+|---|
+|Only script its referenced by: `teleporter:update my color` has it be unreachable.|
 
 ### Make Me Stack Object's Owner
 
@@ -174,6 +182,10 @@ _Blank._
 
 Returns in Temp 0 the per-instance permissions bitmask for stack object interaction (index in Temp 0)
 
+|**Notes:**|
+|---|
+|Permissions are used by **fridges**, **signs** to control Visitors, Roommates and Employees individual permissions around use of this object.|
+
 ### Set Permissions
 
 Set or Create per-instance permissions bitmask for stack object interaction (index in Temp 0, permissions in Temp 1) 
@@ -181,6 +193,10 @@ Set or Create per-instance permissions bitmask for stack object interaction (ind
 ### Ask Stack Object to be Roommate
 
 Sends request for the Stack Object Person (SOP) to move in. This will clear Temp 0 of SOP. The Edith tree must poll Temp 0 for a positive or negative response. Positive indicates move in. Negative indicates no move in. 
+
+|**Notes:**|
+|---|
+|This appears to be fully implemented in Pre-Alpha.|
 
 ### Leave Lot
 
@@ -190,7 +206,7 @@ Invokes the 'Leave Lot' protocols.
 
 This is a temporary, we found it in the list.
 
-_No idea why this description is here._
+_This is never referenced anywhere... also no idea why this description is here._
 
 ### Kickout Roommate
 
@@ -208,8 +224,9 @@ Returns the stack object's owner id in temp 0
 
 _Blank._
 
-### 
- 
+|**Notes:**|
+|---|
+| This is referenced by `devcheats:interaction - duplicate avatar:0` which appears to be the `AddPerson` cheat. It clones your avatar, but cannot copy a cheat neighbor. You can only copy an original Avatar. You can then use `AS` to advance to the next cheat neighbor.|
 
 ## 2 - Expression
 
